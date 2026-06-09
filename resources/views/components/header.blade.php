@@ -1,6 +1,6 @@
 <header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface border-b border-outline-variant flex justify-end items-center px-xl z-40">
     <div class="flex gap-lg ml-xl">
-        <div class="flex items-center ">
+        <div class="flex items-center justify-center">
             <!-- Notifications Dropdown -->
             <div class="relative" id="notifications-dropdown-container">
                 <button id="notifications-btn" class="relative p-3 text-on-surface-variant hover:text-primary transition-colors cursor-pointer rounded-full hover:bg-surface-container-high focus:outline-none" aria-label="Notifikasi">
@@ -10,14 +10,14 @@
                     @endif
                 </button>
                 <!-- Dropdown Menu -->
-                <div id="notifications-menu" class="hidden absolute right-0 mt-2 flex-col opacity-0 scale-95 bg-surface-container-low border border-outline-variant rounded-sm shadow-xl overflow-hidden transition ease-out duration-200 transform min-w-[260px] py-2" style="display: none;">
-                    <div class="p-md border-b border-outline-variant bg-surface-container flex justify-between items-center">
+                <div id="notifications-menu" class="hidden absolute right-0 mt-2 flex-col justify-center opacity-0 scale-95 bg-surface-container-low border border-outline-variant rounded-sm shadow-xl overflow-hidden transition ease-out duration-200 transform w-96 py-2" style="display: none;">
+                    <div class="p-md border-b border-outline-variant bg-surface-container flex justify-center">
                         <span class="font-bold text-on-surface">Notifikasi</span>
                     @if(isset($notifications) && $notifications->count() > 0)
                         <span class="text-xs bg-primary-container text-on-primary-container px-2 py-1 rounded-full">{{ $notifications->count() }} Baru</span>
                     @endif
                     </div>
-                    <div class="max-h-[300px] overflow-y-auto flex flex-col space-y-1">
+                    <div class="h-96 overflow-y-auto flex flex-col space-y-1">
                         @if(isset($notifications) && $notifications->isNotEmpty())
                             @foreach($notifications as $notif)
                                 <a href="{{ $notif->url ?? '#' }}" class="p-2 border-b border-outline-variant hover:bg-surface-container-highest transition-colors flex items-center gap-3">
